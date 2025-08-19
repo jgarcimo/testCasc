@@ -1,0 +1,35 @@
+removeStrategy:
+  rbac: SYNC
+roles:
+- filterable: 'true'
+  permissions:
+  - hudson.model.Hudson.Read
+  name: authenticated
+- filterable: 'true'
+  name: anonymous
+- permissions:
+  - hudson.model.Hudson.Administer
+  name: admin
+- filterable: 'true'
+  permissions:
+  - hudson.model.Hudson.Read
+  name: manage
+groups:
+- members:
+    users:
+    - admin
+    external_groups:
+    - admin_group
+  roles:
+  - name: admin
+    grantedAt: current
+  name: admins
+- members:
+    users:
+    - developer
+    external_groups:
+    - developer_group
+  roles:
+  - name: manage
+    grantedAt: current
+  name: managers

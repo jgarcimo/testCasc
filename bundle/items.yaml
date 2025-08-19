@@ -1,0 +1,49 @@
+removeStrategy:
+  rbac: SYNC
+  items: NONE
+items:
+- kind: folder
+  name: folder-0
+  description: ''
+  displayName: folder1
+  items:
+  - kind: freeStyle
+    name: myFreestyle
+    displayName: "myFreestyle"
+    parameters:
+    - string:
+        trim: false
+        defaultValue: mydefault
+        name: myParam
+        description: test
+- kind: folder
+  name: folder-1
+  description: ''
+  displayName: folder-1
+  items:
+  - kind: cloudbeesTemplatedJob
+    catalog: pipelineTemplateCatalog
+    name: templatized2
+    model: pipelineTemplateCatalog/test1
+    attributes:
+    - type: string
+      value: value2
+      key: aParam
+    - type: string
+      value: templatized2
+      key: name
+  properties:
+  - envVars: {}
+  - itemRestrictions:
+      filter: false
+- kind: cloudbeesTemplatedJob
+  catalog: pipelineTemplateCatalog
+  name: templatized1
+  model: pipelineTemplateCatalog/test1
+  attributes:
+  - type: string
+    value: valueroot
+    key: aParam
+  - type: string
+    value: templatized1
+    key: name

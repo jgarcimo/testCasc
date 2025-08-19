@@ -1,0 +1,10 @@
+jenkins:
+  authorizationStrategy: "cloudBeesRoleBasedAccessControl"
+globalCloudBeesPipelineTemplateCatalog:
+  catalogs:
+  - branchOrTag: "main"
+    scm:
+      git:        
+        id: "152d56f2-7d03-4899-b50d-aeb3883970f5"
+        remote: "https://github.com/jgarcimo/testTemplate.git"
+    updateInterval: "1d"  
